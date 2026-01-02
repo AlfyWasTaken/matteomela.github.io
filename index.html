@@ -3,90 +3,329 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Servizio Contatti WhatsApp - Matteo Mela</title>
-  <meta name="description" content="Installazione sistema contatti su WhatsApp + pagina contatti + automazioni base. Abbonamento mensile cancellabile quando vuoi." />
+  <title>Contatti & Prenotazioni WhatsApp per Attività | Matteo Mela (Pisa)</title>
+  <meta name="description" content="Installazione sistema contatti e prenotazioni via WhatsApp per qualsiasi attività: pagina contatti, modulo richieste, automazioni, conferme e promemoria. Setup rapido, canone mensile cancellabile." />
+  <meta name="robots" content="index,follow" />
   <style>
-    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;color:#111;background:#fff}
-    .wrap{max-width:920px;margin:0 auto;padding:28px}
-    .card{border:1px solid #e6e6e6;border-radius:14px;padding:18px;margin:16px 0}
-    h1{font-size:30px;margin:0 0 8px}
-    h2{font-size:18px;margin:0 0 8px}
-    p{line-height:1.5}
-    ul{line-height:1.6}
-    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:#111;color:#fff;text-decoration:none}
-    .muted{color:#555;font-size:14px}
-    .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-    .small{font-size:13px}
-    footer{margin-top:24px;border-top:1px solid #eee;padding-top:16px}
-    a{color:#111}
+    :root{
+      --bg:#0b0d12;
+      --card:#111522;
+      --text:#e9ecf1;
+      --muted:#a9b1c1;
+      --line:rgba(255,255,255,.10);
+      --brand:#22c55e; /* verde */
+      --brand2:#60a5fa; /* blu */
+      --warn:#fbbf24; /* giallo */
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 15% 10%, rgba(34,197,94,.15), transparent 55%),
+                  radial-gradient(1200px 600px at 85% 15%, rgba(96,165,250,.12), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit}
+    .wrap{max-width:1040px;margin:0 auto;padding:28px 18px 70px}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius);
+      background:rgba(17,21,34,.55);backdrop-filter: blur(10px); box-shadow: var(--shadow);
+    }
+    .brand{
+      display:flex;align-items:center;gap:10px;min-width:0;
+    }
+    .logo{
+      width:40px;height:40px;border-radius:14px;
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(96,165,250,.95));
+      display:grid;place-items:center;font-weight:900;color:#06130a;
+    }
+    .brand h1{font-size:14px;margin:0;line-height:1.1}
+    .brand p{margin:0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:10px 12px;border-radius:14px;border:1px solid var(--line);
+      text-decoration:none;font-weight:700;font-size:13px;
+      background: rgba(255,255,255,.04);
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.18)}
+    .btn.primary{background: rgba(34,197,94,.15); border-color: rgba(34,197,94,.35)}
+    .btn.primary:hover{background: rgba(34,197,94,.22)}
+    .btn.secondary{background: rgba(96,165,250,.12); border-color: rgba(96,165,250,.30)}
+    .btn.secondary:hover{background: rgba(96,165,250,.18)}
+    .hero{
+      margin-top:18px;
+      border:1px solid var(--line);
+      border-radius: calc(var(--radius) + 6px);
+      background: linear-gradient(180deg, rgba(17,21,34,.78), rgba(17,21,34,.55));
+      box-shadow: var(--shadow);
+      padding: 26px 20px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+      .btns{justify-content:flex-start}
+    }
+    .kicker{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 10px;border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-weight:700;font-size:12px;
+    }
+    .dot{width:8px;height:8px;border-radius:99px;background:var(--brand)}
+    h2{margin:12px 0 8px;font-size:34px;letter-spacing:-.02em;line-height:1.05}
+    .lead{margin:0;color:var(--muted);font-size:16px;line-height:1.55}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    @media (max-width:900px){ .cards{grid-template-columns:1fr} }
+    .card{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.03);
+      padding: 16px 14px;
+    }
+    .card h3{margin:0 0 8px;font-size:15px}
+    .card p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+    .panel{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.03);
+      padding: 16px 14px;
+      height:100%;
+    }
+    .panel h3{margin:0 0 10px;font-size:16px}
+    .list{margin:0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.65}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 10px;border-radius:999px;
+      border:1px solid rgba(251,191,36,.30);
+      background: rgba(251,191,36,.10);
+      font-size:12px;font-weight:800;color:#ffe8a3;
+      margin-top:12px;
+    }
+    .section{margin-top:18px}
+    .section h3{margin:0 0 10px;font-size:18px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:900px){ .two{grid-template-columns:1fr} }
+    .price{
+      display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap
+    }
+    .price .big{
+      font-size:26px;font-weight:900;letter-spacing:-.02em;margin:0
+    }
+    .price .small{
+      margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.4
+    }
+    .tag{
+      font-size:12px;font-weight:800;
+      padding:6px 10px;border-radius:999px;border:1px solid var(--line);
+      background: rgba(255,255,255,.04);color:var(--muted)
+    }
+    .faq details{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.03);
+      padding: 12px 14px;
+      margin-bottom:10px;
+    }
+    .faq summary{cursor:pointer;font-weight:800}
+    .faq p{margin:8px 0 0;color:var(--muted);line-height:1.55;font-size:13px}
+    .footer{
+      margin-top:18px;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.03);
+      padding: 16px 14px;
+      color: var(--muted);
+      font-size:12px;
+      line-height:1.6;
+    }
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;}
   </style>
 </head>
 
 <body>
   <div class="wrap">
-    <header class="card">
-      <h1>Servizio Contatti WhatsApp</h1>
-      <p class="muted">Di <strong> Matteo Mela </strong> — Pisa, Italia</p>
-      <p>Aiuto attività e professionisti a <strong>non perdere richieste</strong>: installo un sistema che invia automaticamente le richieste su <strong>WhatsApp</strong> e rende più semplice rispondere e prenotare.</p>
-      <a class="btn" href="mailto:matteomela.it@gmail.com">Contattami</a>
-      <p class="muted small">Email:<a href="mailto:[tuaemail]">matteomela.it@gmail.com</a> · WhatsApp: <a href="[link_whatsapp]">Scrivimi</a></p>
-    </header>
 
-    <section class="grid">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">MM</div>
+        <div style="min-width:0">
+          <h1>Matteo Mela</h1>
+          <p>Pisa · Sistema contatti e prenotazioni su WhatsApp</p>
+        </div>
+      </div>
+
+      <div class="btns">
+        <a class="btn primary" href="https://wa.me/393402285554?text=Ciao%20Matteo%2C%20vorrei%20capire%20come%20funziona%20il%20sistema%20contatti%20su%20WhatsApp.%20Possiamo%20sentirci%3F" target="_blank" rel="noopener">
+          WhatsApp
+        </a>
+        <a class="btn secondary" href="mailto:matteomela.it@gmail.com?subject=Info%20servizio%20contatti%20WhatsApp&body=Ciao%20Matteo%2C%20vorrei%20maggiori%20informazioni%20sul%20servizio.%20Attivit%C3%A0%3A%20...%20%0AObiettivo%3A%20pi%C3%B9%20richieste%20/%20prenotazioni%20%0AContatto%3A%20...">
+          Email
+        </a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="grid">
+        <div>
+          <div class="kicker"><span class="dot"></span> Adatto a qualsiasi attività (negozi, studi, servizi, locali, artigiani)</div>
+          <h2>Più richieste, meno chiamate perse.<br/>Tutto arriva su <span style="color:var(--brand)">WhatsApp</span>.</h2>
+          <p class="lead">
+            Installo un sistema semplice e professionale che trasforma chi ti cerca online in contatti reali:
+            il cliente compila una richiesta e tu la ricevi subito su WhatsApp, pronta da gestire.
+          </p>
+
+          <div class="cards">
+            <div class="card">
+              <h3>✅ Funziona per tutti</h3>
+              <p>Parrucchieri, palestre, ristoranti, professionisti, artigiani, negozi: il problema è sempre lo stesso → rispondere veloce.</p>
+            </div>
+            <div class="card">
+              <h3>⚡ Setup rapido</h3>
+              <p>Attivazione in 48–72 ore: pagina contatti + modulo + invio WhatsApp + test finale.</p>
+            </div>
+            <div class="card">
+              <h3>🔁 Canone cancellabile</h3>
+              <p>Pagamento mensile con addebito automatico. Disdici quando vuoi: zero vincoli.</p>
+            </div>
+          </div>
+
+          <div class="section">
+            <a class="btn primary" href="https://wa.me/393402285554?text=Ciao%20Matteo%2C%20mi%20interessa%20il%20sistema%20contatti%20WhatsApp.%20Mi%20spieghi%20cosa%20include%20e%20costi%3F" target="_blank" rel="noopener">Voglio una demo (5 min)</a>
+            <a class="btn" href="#prezzi">Vedi prezzi</a>
+            <a class="btn" href="#come-funziona">Come funziona</a>
+          </div>
+
+          <div class="badge">💡 Obiettivo: farti rispondere più velocemente e non perdere richieste</div>
+        </div>
+
+        <div class="panel" id="come-funziona">
+          <h3>Cosa installo (nel concreto)</h3>
+          <ul class="list">
+            <li><strong>Pagina contatti</strong> (1 pagina) con pulsante “Scrivi su WhatsApp”.</li>
+            <li><strong>Modulo richiesta</strong> (nome, telefono, messaggio / richiesta).</li>
+            <li><strong>Invio automatico su WhatsApp</strong> della richiesta (formattata e pronta).</li>
+            <li><strong>Messaggio di conferma</strong> al cliente (es. “Grazie, ti rispondiamo presto”).</li>
+            <li><strong>Test completo</strong> + mini-guida per usare il sistema.</li>
+          </ul>
+
+          <div class="section">
+            <h3>Perché serve</h3>
+            <ul class="list">
+              <li>Meno telefonate a vuoto.</li>
+              <li>Risposte più rapide → più conversioni.</li>
+              <li>Richieste ordinate (nome + telefono + messaggio).</li>
+              <li>Zero “mi ha chiamato e non ho visto”.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section two" id="prezzi">
       <div class="card">
-        <h2>Cosa include</h2>
-        <ul>
-          <li>Pagina contatti (1 pagina) con pulsante WhatsApp</li>
-          <li>Modulo richieste (nome, telefono, messaggio)</li>
-          <li>Invio automatico richiesta su WhatsApp</li>
-          <li>Setup e test completi</li>
-        </ul>
+        <div class="price">
+          <div>
+            <p class="big">Installazione: 500€</p>
+            <p class="small">Una tantum. Include setup completo + test + consegna.</p>
+          </div>
+          <span class="tag">Setup 48–72h</span>
+        </div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:14px 0;">
+        <div class="price">
+          <div>
+            <p class="big">Canone: 100€/mese</p>
+            <p class="small">Sistema attivo + piccole modifiche + supporto base. <strong>Cancellabile quando vuoi</strong>.</p>
+          </div>
+          <span class="tag">Addebito automatico</span>
+        </div>
+        <p class="small" style="margin-top:12px">
+          <strong>Nota:</strong> lavori extra (es. nuove sezioni, più pagine, integrazioni avanzate) si quotano a parte prima di iniziare.
+        </p>
+        <!-- Se vuoi mettere il tuo link Stripe, sostituisci # con il link reale -->
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <a class="btn primary" href="https://wa.me/393402285554?text=Ciao%20Matteo%2C%20vorrei%20attivare%20il%20servizio%20Contatti%20WhatsApp.%20Possiamo%20organizzare%20la%20partenza%3F" target="_blank" rel="noopener">Attiva / Parliamone su WhatsApp</a>
+          <a class="btn" href="mailto:matteomela.it@gmail.com?subject=Richiesta%20preventivo%20-%20Sistema%20contatti%20WhatsApp&body=Ciao%20Matteo%2C%20questa%20%C3%A8%20la%20mia%20attivit%C3%A0%3A%20...%0AObiettivo%3A%20...%0AOrari%3A%20...%0AWhatsApp%3A%20...">Richiedi preventivo via email</a>
+        </div>
       </div>
 
       <div class="card">
-        <h2>Prezzi</h2>
-        <p><strong>Installazione (una tantum): 500€</strong></p>
-        <p><strong>Canone mensile: 100€/mese</strong> (addebito automatico, cancellabile quando vuoi)</p>
-        <p class="muted small">Il canone copre mantenimento del sistema, piccole modifiche e supporto base.</p>
+        <h3>Come si lavora (passi chiari)</h3>
+        <ol class="list">
+          <li><strong>Contatto</strong> (WhatsApp o email) → mi dici il tipo di attività e l’obiettivo.</li>
+          <li><strong>Raccolta info</strong> (logo/testi/orari/link) → 10 minuti.</li>
+          <li><strong>Installazione</strong> → pagina + form + invio su WhatsApp.</li>
+          <li><strong>Test</strong> insieme → ti consegno la mini-guida.</li>
+          <li><strong>Attivo il canone</strong> → sistema sempre operativo, aggiornamenti piccoli inclusi.</li>
+        </ol>
+
+        <div class="badge">✅ Ideale se vuoi: più richieste + risposta rapida + meno caos</div>
+
+        <div class="section">
+          <h3>Per chi è perfetto</h3>
+          <ul class="list">
+            <li>Attività con molte richieste “veloci” (prezzi, orari, disponibilità).</li>
+            <li>Chi lavora e non può rispondere sempre al telefono.</li>
+            <li>Chi vuole avere richieste ordinate e tracciabili.</li>
+          </ul>
+        </div>
       </div>
+    </div>
 
-      <div class="card">
-        <h2>Tempi</h2>
-        <ul>
-          <li>Attivazione: 48–72 ore</li>
-          <li>Consegna con test e mini guida</li>
-        </ul>
-      </div>
+    <div class="section faq" id="faq">
+      <h3>FAQ (domande frequenti)</h3>
 
-      <div class="card">
-        <h2>Come si paga</h2>
-        <p>Pagamenti online con carta/IBAN tramite Stripe.</p>
-        <p><a class="btn" href="[LINK_STRIPE_ABBONAMENTO]">Attiva abbonamento</a></p>
-        <p class="muted small">Puoi disdire quando vuoi dalla tua area pagamenti o scrivendomi.</p>
-      </div>
-    </section>
+      <details>
+        <summary>È adatto davvero a qualsiasi attività?</summary>
+        <p>Sì: cambia solo il testo del modulo e la pagina (es. “prenota un appuntamento”, “chiedi un preventivo”, “richiedi informazioni”). Il flusso è sempre lo stesso: richiesta → WhatsApp → risposta rapida.</p>
+      </details>
 
-    <section class="card">
-      <h2>Policy (rimborso e cancellazione)</h2>
-      <ul>
-        <li><strong>Installazione:</strong> non rimborsabile dopo l’avvio dei lavori. Se non ho ancora iniziato, rimborso completo entro 7 giorni.</li>
-        <li><strong>Canone mensile:</strong> cancellabile in qualsiasi momento; resta attivo fino alla fine del periodo già pagato.</li>
-        <li><strong>Supporto:</strong> incluso nel canone per modifiche leggere (testi, orari, link). Lavori extra preventivati a parte.</li>
-      </ul>
-      <p class="muted small">Queste policy servono a chiarire il servizio e ridurre contestazioni.</p>
-    </section>
+      <details>
+        <summary>Serve un sito già esistente?</summary>
+        <p>No. Creo una pagina contatti semplice (1 pagina) che puoi condividere ovunque: Instagram, Google Maps, QR code, volantini, ecc.</p>
+      </details>
 
-    <section class="card">
-      <h2>Contatti</h2>
-      <p>Email: <a href="mailto:[tuaemail]">matteomela.it@gmail.com</a></p>
-      <p>WhatsApp: <a href="[link_whatsapp]">3402285554</a></p>
-      <p class="muted small">Orari di risposta: 18:00–21:00 feriali.</p>
-    </section>
+      <details>
+        <summary>Quanto tempo ci vuole?</summary>
+        <p>Di solito 48–72 ore dopo che mi dai le informazioni base (nome attività, orari, eventuale logo e cosa vuoi che chieda il cliente).</p>
+      </details>
 
-    <footer class="muted small">
-      <p><strong>Matteo Mela</strong> — Pisa, Italia</p>
-      <p>Questa pagina descrive i servizi offerti e le policy di cancellazione/rimborso.</p>
-    </footer>
+      <details>
+        <summary>Cosa include il canone mensile?</summary>
+        <p>Sistema sempre attivo, piccole modifiche (testi, orari, link), supporto base e controllo funzionalità. Se vuoi aggiunte importanti o nuove funzionalità, te le propongo prima con un prezzo chiaro.</p>
+      </details>
+
+      <details>
+        <summary>Posso disdire quando voglio?</summary>
+        <p>Sì. Il canone è cancellabile in qualsiasi momento. Il servizio resta attivo fino alla fine del periodo già pagato.</p>
+      </details>
+    </div>
+
+    <div class="section footer" id="policy">
+      <strong>Policy (cancellazione e rimborso)</strong><br>
+      • <strong>Installazione (500€):</strong> non rimborsabile dopo l’avvio dei lavori. Se il lavoro non è ancora iniziato, rimborso completo entro 7 giorni dalla richiesta.<br>
+      • <strong>Canone (100€/mese):</strong> cancellabile in qualsiasi momento; resta attivo fino alla fine del periodo già pagato.<br>
+      • <strong>Supporto incluso:</strong> piccole modifiche e assistenza base. Lavori extra o personalizzazioni importanti vengono preventivate a parte e approvate prima.<br><br>
+
+      <strong>Contatti</strong><br>
+      Matteo Mela · Pisa (Italia)<br>
+      Tel/WhatsApp: <span class="mono">+39 340 228 5554</span><br>
+      Email: <span class="mono">matteomela.it@gmail.com</span><br><br>
+
+      <span class="mono">Ultimo aggiornamento:</span> <script>document.write(new Date().toLocaleDateString('it-IT'))</script>
+    </div>
+
   </div>
 </body>
 </html>
